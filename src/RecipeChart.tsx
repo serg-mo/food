@@ -2,14 +2,21 @@ import { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
 import type { TooltipItem } from 'chart.js';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
+import annotationPlugin from 'chartjs-plugin-annotation';
 import { formatTime, formatTimeFromSeconds } from './utils';
 import type { Recipe } from './types';
 
-Chart.register(ChartDataLabels);
+Chart.register(ChartDataLabels, annotationPlugin);
 
 const POINT_RADIUS = 3;
-
 const DEFAULT_COLOR = '#fb923c';
+
+const REFERENCES = [
+  // { name: 'Avocado Oil', temp: 500 }, // Refined, 500..520F 
+  { name: 'Duck Fat', temp: 380 }, // 375..390F
+  { name: 'Olive Oil', temp: 350 }, // Extra Virgin, 350..410F
+  { name: 'Butter', temp: 325 }, // 300..350F
+];
 
 type RecipeChartProps = {
   recipes: Recipe[];
@@ -102,6 +109,32 @@ export default function RecipeChart({
                 ];
               },
             },
+          },
+          annotation: {
+            annotations: Object.fromEntries(
+              REFERENCES.map(({ name, temp }) => [
+                name,
+                {
+                  type: 'line',
+                  yMin: temp,
+                  yMax: temp,
+                  borderColor: DEFAULT_COLOR,
+                  borderWidth: 1,
+                  borderDash: [6, 4],
+                  label: {
+                    display: true,
+                    content: `${name} (${temp}°F)`,
+                    position: 'start',
+                    color: DEFAULT_COLOR,
+                    backgroundColor: '#18181b',
+                    font: {
+                      size: 10,
+                    },
+                    padding: 3,
+                  },
+                },
+              ]),
+            ),
           },
         },
         scales: {
