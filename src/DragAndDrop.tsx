@@ -60,7 +60,7 @@ export default function DragAndDrop({ children }: DragAndDropProps) {
           accept=".FA1"
           className="absolute inset-0 flex justify-center items-center z-10 w-full opacity-0 cursor-pointer"
         />
-        <div className="text-5xl">Drag and Drop FA1</div>
+        <div className="text-3xl p-2">Drag and Drop FA1</div>
       </div>
     </Target>
   );

@@ -4,13 +4,14 @@ import HtmlWebpackPlugin from 'html-webpack-plugin';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PROD_URL = 'https://serg-mo.github.io/food/';
 
-export default {
+export default (env, argv) => ({
   entry: './src/index.tsx',
 
   output: {
     path: path.resolve(__dirname, 'docs'),
-    // publicPath: '/', // 'https://serg-mo.github.io/recipe/',
+    publicPath: argv.mode === 'production' ? PROD_URL : '/',
     filename: 'bundle.js',
     clean: true,
   },
@@ -42,7 +43,8 @@ export default {
 
   devServer: {
     static: './public',
+    historyApiFallback: true,
     open: true,
     hot: true,
   },
-};
+});

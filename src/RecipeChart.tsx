@@ -12,10 +12,11 @@ const POINT_RADIUS = 3;
 const DEFAULT_COLOR = '#fb923c';
 
 const REFERENCES = [
-  // { name: 'Avocado Oil', temp: 500 }, // Refined, 500..520F 
+  // { name: 'Avocado Oil', temp: 500 }, // Refined, 500..520F
   { name: 'Duck Fat', temp: 380 }, // 375..390F
   { name: 'Olive Oil', temp: 350 }, // Extra Virgin, 350..410F
   { name: 'Butter', temp: 325 }, // 300..350F
+  { name: 'Water', temp: 212 },
 ];
 
 type RecipeChartProps = {
@@ -58,10 +59,35 @@ export default function RecipeChart({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // const lineDatasets = Object.entries(
+    //   recipes.reduce<Record<string, Recipe[]>>((acc, recipe) => {
+    //     const word = firstWord(recipe.name);
+    //     (acc[word] ??= []).push(recipe);
+    //     return acc;
+    //   }, {}),
+    // )
+    //   .filter(([, group]) => group.length > 1)
+    //   .map(([word, group]) => ({
+    //     type: 'line' as const,
+    //     label: word,
+    //     data: group
+    //       .sort((a, b) => a.totalSeconds - b.totalSeconds)
+    //       .map(({ totalSeconds, temp }) => ({
+    //         x: totalSeconds,
+    //         y: temp,
+    //       })),
+    //     borderColor: colorForRecipe(group[0].name),
+    //     borderWidth: 1.5,
+    //     pointRadius: POINT_RADIUS,
+    //     pointHoverRadius: 0,
+    //     tension: 0,
+    //   }));
+
     const chart = new Chart(canvas, {
       type: 'scatter',
       data: {
         datasets: [
+          // ...lineDatasets, // NOTE: tooltips break with line datasets
           {
             data: recipes as unknown as { x: number; y: number }[],
             parsing: {
@@ -100,14 +126,11 @@ export default function RecipeChart({
             padding: 12,
 
             callbacks: {
-              title: (items: TooltipItem<'scatter'>[]) =>
-                `${(items[0]?.raw as Recipe | undefined)?.name ?? ''}`,
-              label: ({ raw }: TooltipItem<'scatter'>) => {
-                const recipe = raw as Recipe;
-                return [
-                  `${recipe.temp}F      ${formatTime({ hours: recipe.hours, minutes: recipe.minutes, seconds: recipe.seconds })}`,
-                ];
+              title: (items: TooltipItem<'scatter'>[]) => {
+                const recipe = items[0]?.raw as Recipe;
+                return `${recipe.name} ${recipe.temp}F ${formatTime(recipe)}`;
               },
+              label: ({ raw }: TooltipItem<'scatter'>) => '',
             },
           },
           annotation: {
@@ -120,11 +143,11 @@ export default function RecipeChart({
                   yMax: temp,
                   borderColor: DEFAULT_COLOR,
                   borderWidth: 1,
-                  borderDash: [6, 4],
+                  borderDash: [3, 5],
                   label: {
                     display: true,
                     content: `${name} (${temp}°F)`,
-                    position: 'start',
+                    position: 'end',
                     color: DEFAULT_COLOR,
                     backgroundColor: '#18181b',
                     font: {
@@ -142,7 +165,6 @@ export default function RecipeChart({
             grid: { color: '#27272a' },
             ticks: { color: '#71717a', callback: formatTimeFromSeconds },
           },
-
           y: {
             grid: { color: '#27272a' },
             ticks: { color: '#71717a', callback: (v) => `${v}F` },
@@ -172,7 +194,7 @@ export default function RecipeChart({
   }, [names]);
 
   return (
-    <div className="h-96 p-2 flex justify-center">
+    <div className="h-[600px] p-2 flex justify-center">
       <canvas ref={canvasRef} />
     </div>
   );
