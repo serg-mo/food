@@ -26,9 +26,9 @@ export default function RecipeList() {
     <div className="m-auto flex w-1/2 flex-row gap-3 text-sm">
       <nav className="w-full shrink-0 md:w-56">
         {RECIPE_URLS.map((url) => {
+          const recipeName = formatName(url);
           // NOTE: must be relative, because production is on domain/folder/, see webpack.config.js::publicPath
           const to = `${__webpack_public_path__}recipe/${encodeURIComponent(recipeName)}`;
-          const recipeName = formatName(url);
 
           return (
             <Link

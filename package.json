@@ -1,5 +1,5 @@
 {
-  "name": "recipe",
+  "name": "food",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -8,6 +8,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "prettier --write .",
     "lint:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=22.6.0"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.46.0",

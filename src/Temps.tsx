@@ -34,7 +34,6 @@ export default function Temps() {
   }, [names]);
 
   useEffect(() => {
-
     loadFile(CF_FILE_URL)
       .then(parseFile)
       .then((recipes) =>
@@ -56,7 +55,7 @@ export default function Temps() {
   };
 
   if (!recipes.length) {
-    return (<DragAndDrop>{handleTxts}</DragAndDrop>);
+    return <DragAndDrop>{handleTxts}</DragAndDrop>;
   }
 
   return (

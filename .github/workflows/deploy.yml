@@ -25,22 +25,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22' # must match package.json
 
       - name: Build
         run: npm install && npm run build
 
       - run: echo "$(git rev-parse --short=5 HEAD)" > ./docs/version.txt
+      - run: cp -r ./public/ ./docs/
 
-      # must match src/App.tsx::FILE_URL
-      - run: cp public/CMC850.FA1 ./docs/CMC850.FA1
-
-      # Repo Settings > Pages > Source should be "GitHub Actions"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
-          path: './docs' # TODO: make sure that FA1 file is accessble
+          path: './docs'
 
       - id: deployment
         uses: actions/deploy-pages@v5
