@@ -1,73 +1,82 @@
 import React, { useEffect, useState } from 'react';
+import RecipeStep from './RecipeStep';
+import { useParams } from 'react-router-dom';
+
+// NOTE: must be unique + relative + sorted
+export const RECIPE_URLS = [
+  `${__webpack_public_path__}recipes/banana-bread.json`,
+  `${__webpack_public_path__}recipes/BLT.json`,
+  `${__webpack_public_path__}recipes/herb-mayo.json`,
+  // '/recipes/deviled-eggs.json',
+];
+
+export function formatName(url: string) {
+  return (url.split('/').pop() ?? '')
+    .replace('.json', '')
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
 
 function RecipeStep({ step }: { step: any }) {
   if (typeof step === 'string')
-    return (
-      <div className="border-b border-stone-300 px-2 py-1.5 text-nowrap">
-        {step}
-      </div>
-    );
+    return <div className="border-b border-zinc-800 px-2 py-1.5">{step}</div>;
 
   if (Array.isArray(step))
     return step.map((item, i) => <RecipeStep key={i} step={item} />);
 
   const [action, contents] = Object.entries(step)[0];
 
+  // NOTE: be careful with the action text length
+  // TODO: only allow certain, short verbs for action text
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto]">
-      <div className="border-r border-stone-300">
+    <div className="grid w-full min-w-0 grid-cols-[minmax(max-content,1fr)_3rem]">
+      <div className="w-auto border-r border-zinc-800">
         <RecipeStep step={contents} />
       </div>
-      <div className="w-16 flex items-center justify-center border-b border-stone-300 px-2 py-1.5  uppercase">
+      <div className="flex items-center justify-center border-b border-zinc-800 px-2 py-1.5 text-center uppercase truncate">
         {action}
       </div>
     </div>
   );
 }
 
-// TODO: add step and recipe shapes
-export default function Recipe({ url }: { url: string }) {
+export default function Recipe() {
+  const { name } = useParams();
+  const url = RECIPE_URLS.find((url) => formatName(url) === name) || RECIPE_URLS[0];
+
   const [recipe, setRecipe] = useState<any | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
-
     fetch(url)
       .then((res) => res.json())
       .then(setRecipe)
-      .finally(() => setLoading(false));
   }, [url]);
 
-  if (loading)
-    return <div className="text-center text-stone-400">Loading...</div>;
-  if (!recipe) return null;
+  if (!url || !recipe) return null;
 
-  const { header, steps, footer } = recipe;
+  const { header = [], steps, footer = [] } = recipe;
+
+  const noteStyle =
+    'w-full bg-zinc-900 border-zinc-800 px-3 py-2 text-center font-semibold';
 
   return (
-    <div className="border border-stone-300 text-stone-600 text-sm [&>*:last-child]:border-b-0">
-      {header.map((item: string, i: number) => (
-        <div
-          key={i}
-          className="bg-stone-50 border-b border-stone-300 px-2 py-1.5 text-center"
-        >
-          {item}
-        </div>
-      ))}
+    <>
+      <div className="mx-auto border-zinc-800 px-3 py-2 text-center font-semibold">
+        {formatName(url)}
+      </div>
 
-      {steps.map((step: any, i: number) => (
-        <RecipeStep key={i} step={step} />
-      ))}
+      <div className="mx-auto w-full sm:w-fit rounded-xl border border-zinc-800 text-zinc-100 text-sm text-nowrap">
 
-      {footer?.map((item: string, i: number) => (
-        <div
-          key={i}
-          className="bg-stone-50 border-b border-stone-300 px-2 py-1.5 text-center "
-        >
-          {item}
-        </div>
-      ))}
-    </div>
+        {header.map((item: string, i: number) => (
+          <div key={i} className={`${noteStyle} border-b ${i == 0 ? ' rounded-t-xl' : ''}`}>{item}</div>
+        ))}
+
+        <RecipeStep step={steps} />
+
+        {footer?.map((item: string, i: number) => (
+          <div key={i} className={`${noteStyle} ${i < footer.length - 1 ? ' border-b' : 'rounded-b-xl'}`}>{item}</div>
+        ))}
+      </div>
+    </>
   );
 }

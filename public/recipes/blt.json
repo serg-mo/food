@@ -1,15 +1,13 @@
 {
-  "header": [],
   "steps": [
     {
-      "cook": ["20 thick slices of bacon"]
+      "cook": ["4 slices of bacon 4mm"]
     },
     {
-      "toast": ["8 thick slices of sourdough bread", "3/4 cup mayo"]
+      "toast": ["1 slice of sourdough bread", "2 tbsp of mayo"]
     },
     {
-      "slice": ["3 heirloom tomatoes"]
-    },
-    "8 butter lettuce leaves"
+      "slice": ["1 heirloom tomato", "2 leaves of Butter lettuce"]
+    }
   ]
 }

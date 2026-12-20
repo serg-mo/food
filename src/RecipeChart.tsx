@@ -193,9 +193,5 @@ export default function RecipeChart({
     chart.update('none');
   }, [names]);
 
-  return (
-    <div className="h-[600px] p-2 flex justify-center">
-      <canvas ref={canvasRef} />
-    </div>
-  );
+  return <canvas ref={canvasRef} className="w-full p-2 flex justify-center" />;
 }

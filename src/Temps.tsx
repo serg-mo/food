@@ -55,11 +55,12 @@ export default function Temps() {
   };
 
   if (!recipes.length) {
-    return <DragAndDrop>{handleTxts}</DragAndDrop>;
+    // return <DragAndDrop>{handleTxts}</DragAndDrop>;
+    return null; // TODO: show loading spinner
   }
 
   return (
-    <div className="w-full bg-zinc-950 text-zinc-100 flex flex-col gap-4 p-3 sm:p-6">
+    <div className="mx-auto w-full sm:max-w-4xl flex flex-col gap-4 p-1 sm:p-2">
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 hidden sm:block">
         <RecipeChart recipes={recipes} toggleName={toggleName} names={names} />
       </div>
