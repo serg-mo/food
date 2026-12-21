@@ -16,6 +16,11 @@ export default (env, argv) => ({
     clean: true,
   },
 
+  // NOTE: this is important
+  optimization: {
+    minimize: false,
+  },
+
   module: {
     rules: [
       {

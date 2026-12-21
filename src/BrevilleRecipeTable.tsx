@@ -7,37 +7,64 @@ type RecipeTableProps = {
   recipes: BrevilleRecipe[];
   names: string[];
   toggleName: (name: string) => void;
+  filter: string;
+  setFilter: (filter: string) => void;
 };
 
 type SortKey = keyof BrevilleRecipe;
 
-const firstWord = (name: string) => name.trim().split(/\s+/)[0]?.toLowerCase() ?? '';
+const firstWord = (name: string) =>
+  name.trim().split(/\s+/)[0]?.toLowerCase() ?? '';
 
-export default function RecipeTable({
+const columns: [SortKey, string][] = [
+  ['name', 'Name'],
+  ['temp', 'Temp'],
+  ['totalSeconds', 'Time'],
+  ['timerStart', 'Start'],
+  // hidden on small screens
+  ['timerEnd', 'End'],
+  ['intensity', 'Intensity'],
+];
+
+function getTabs(recipes: BrevilleRecipe[], minCount = 2) {
+  const counts = recipes.reduce<Record<string, number>>((acc, recipe) => {
+    const word = firstWord(recipe.name);
+    acc[word] = (acc[word] || 0) + 1;
+    return acc;
+  }, {});
+
+  const filtered = Object.entries(counts)
+    .filter(([_, count]) => count > minCount)
+    .map(([word, _]) => word);
+
+  return ['All', ...filtered, 'Rest'];
+}
+
+export default function BrevilleRecipeTable({
   recipes,
   names,
   toggleName,
+  filter,
+  setFilter,
 }: RecipeTableProps) {
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({
     key: 'name',
     desc: false,
   });
 
-  const [filter, setFilter] = useState("")
+  const toggleSort = (key: SortKey) =>
+    setSort((s) => ({ key, desc: s.key === key ? !s.desc : false }));
 
-  const columns: [SortKey, string][] = [
-    ['name', 'Name'],
-    ['temp', 'Temp'],
-    ['totalSeconds', 'Time'],
-    ['timerStart', 'Start'],
-    // hidden on small screens
-    ['timerEnd', 'End'],
-    ['intensity', 'Intensity'],
-  ];
+  const tabs = getTabs(recipes);
 
-  const filtered = !filter || filter === "All" ? recipes : recipes.filter((r) => r.name.toLocaleLowerCase().startsWith(filter.toLocaleLowerCase()))
+  const filtered =
+    !filter || filter === 'all'
+      ? recipes
+      : filter === 'rest'
+        ? recipes.filter((r) => !tabs.includes(firstWord(r.name)))
+        : recipes.filter((r) => firstWord(r.name) === filter);
 
-  const sortedRecipes = filtered.sort((a, b) => {
+  const sorted = filtered.sort((a, b) => {
     const result = String(a[sort.key]).localeCompare(
       String(b[sort.key]),
       undefined,
@@ -48,31 +75,16 @@ export default function RecipeTable({
     return sort.desc ? -result : result;
   });
 
-
-  const counts = recipes.reduce<Record<string, number>>((acc, recipe) => {
-    const word = firstWord(recipe.name);
-    acc[word] = (acc[word] || 0) + 1;
-    return acc;
-  }, {});
-
-  const MIN_COUNT = 2
-  const filters = Object.entries(counts)
-    .filter(([_, count]) => count > MIN_COUNT)
-    .map(([word, _]) => word);
-
-  const toggleSort = (key: SortKey) =>
-    setSort((s) => ({ key, desc: s.key === key ? !s.desc : false }));
-
   return (
-    <div className="w-full text-xs sm:text-sm text-nowrap">
+    <div className="mx-auto w-full sm:max-w-max text-xs sm:text-sm text-nowrap">
       <div className="flex flex-row flex-wrap justify-center gap-1 mb-2 divide-x divide-zinc-800 ">
-        {['All', ...filters].map((f) => (
+        {tabs.map((tab) => (
           <div
-            key={f}
-            onClick={() => setFilter(f)}
-            className={`px-2 py-1 hover:underline ${f == filter ? "underline" : ""} cursor-pointer capitalize`}
+            key={tab}
+            onClick={() => setFilter(tab.toLocaleLowerCase())}
+            className={`px-2 py-1 hover:underline ${tab == filter ? 'underline' : ''} cursor-pointer capitalize`}
           >
-            {f}
+            {tab}
           </div>
         ))}
       </div>
@@ -103,7 +115,7 @@ export default function RecipeTable({
         </thead>
 
         <tbody className="divide-y divide-zinc-800">
-          {sortedRecipes.map((recipe, index) => (
+          {sorted.map((recipe, index) => (
             <tr
               key={`${recipe.name}-${index}`}
               onClick={() => toggleName(recipe.name)}

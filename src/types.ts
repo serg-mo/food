@@ -10,8 +10,10 @@ export type BrevilleRecipe = {
   totalSeconds: number;
 };
 
+export type ActionType =
+  string | 'blend' | 'chop' | 'cut' | 'knead' | 'mix' | 'slice' | 'stir';
 
-export type MyRecipeStep = string | { [key: string]: MyRecipeStep[]; };
+export type MyRecipeStep = string | { [action: ActionType]: MyRecipeStep[] };
 
 export type MyRecipe = {
   header?: string[];

@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { type MyRecipe, type MyRecipeStep } from "./types"
+import { type MyRecipe, type MyRecipeStep } from './types';
 
-// TODO: only allow certain, short verbs for action text
-
+// NOTE: must work for / and /folder/, see webpack.config.js::publicPath
 // NOTE: must be unique + relative + sorted
 export const RECIPE_URLS = [
   `${__webpack_public_path__}recipes/banana-bread.json`,
-  `${__webpack_public_path__}recipes/BLT.json`,
+  `${__webpack_public_path__}recipes/blt.json`,
   `${__webpack_public_path__}recipes/herb-mayo.json`,
   // '/recipes/deviled-eggs.json',
 ];
@@ -20,7 +19,7 @@ export function formatName(url: string) {
 }
 
 // TODO: onclick convert imerial to metric measurements
-function RecipeStep({ step }: { step: MyRecipeStep }) {
+function RecipeStep({ step }: { step: MyRecipeStep | MyRecipeStep[] }) {
   if (typeof step === 'string')
     return <div className="border-b border-zinc-800 px-2 py-1.5">{step}</div>;
 
@@ -42,20 +41,7 @@ function RecipeStep({ step }: { step: MyRecipeStep }) {
   );
 }
 
-export default function Recipe() {
-  const [recipe, setRecipe] = useState<MyRecipe | null>(null);
-
-  const { name } = useParams();
-  const url = RECIPE_URLS.find((url) => formatName(url) === name);
-
-  useEffect(() => {
-    fetch(url)
-      .then((res) => res.json())
-      .then(setRecipe);
-  }, [url]);
-
-  if (!url || !recipe) return null;
-
+function MyRecipeInner({ name, recipe }: { name: string; recipe: MyRecipe }) {
   const { header = [], steps, footer = [] } = recipe;
 
   const headerStyle =
@@ -63,7 +49,7 @@ export default function Recipe() {
 
   return (
     <>
-      <div className={`mx-auto ${headerStyle}`}>{formatName(url)}</div>
+      <div className={`mx-auto ${headerStyle}`}>{name}</div>
 
       <div className="mx-auto w-full sm:w-fit rounded-xl border border-zinc-800 text-nowrap">
         {header.map((item: string, i: number) => (
@@ -88,4 +74,22 @@ export default function Recipe() {
       </div>
     </>
   );
+}
+
+export default function MyRecipePage() {
+  const [recipe, setRecipe] = useState<MyRecipe | null>(null);
+
+  const { name } = useParams();
+  const url = RECIPE_URLS.find((url) => formatName(url) === name);
+  // console.log({ name, url })
+
+  if (!url) return <div className="mx-auto text-center">Recipe not found</div>;
+
+  useEffect(() => {
+    fetch(url)
+      .then((res) => res.json())
+      .then(setRecipe);
+  }, [url]);
+
+  return recipe && <MyRecipeInner name={formatName(url)} recipe={recipe} />;
 }

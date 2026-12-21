@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "webpack serve --mode development",
     "build": "npm run typecheck && webpack --mode production",
+    "parse": "xxd -g 1 public/CMC850.FA1 | tsx ./scripts/parse.ts > public/recipes.json",
     "typecheck": "tsc --noEmit",
     "lint": "prettier --write .",
     "lint:check": "prettier --check ."
@@ -18,12 +19,14 @@
     "chartjs-plugin-annotation": "^3.1.0",
     "chartjs-plugin-datalabels": "^2.2.0",
     "react": "^19.2.8",
+    "react-chartjs-2": "^6.0.2",
     "react-dom": "^19.2.8",
     "react-icons": "^5.7.0",
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.5.4",
@@ -35,6 +38,7 @@
     "style-loader": "^4.0.0",
     "tailwindcss": "^4.3.3",
     "ts-loader": "^9.5.4",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "webpack": "^5.109.2",
     "webpack-cli": "^7.2.2",

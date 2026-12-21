@@ -20,9 +20,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      BUILD_DIR: ./docs
 
     steps:
       - uses: actions/checkout@v7
@@ -30,16 +29,20 @@ jobs:
         with:
           node-version: '22' # must match package.json
 
+      # must go first, because output.clean removes everything
       - name: Build
         run: npm install && npm run build
 
-      - run: echo "$(git rev-parse --short=5 HEAD)" > ./docs/version.txt
-      - run: cp -r ./public/ ./docs/
+      - name: Copy public files
+        run: |
+          echo "$(git rev-parse --short=5 HEAD)" > $BUILD_DIR/version.txt
+          mkdir -p $BUILD_DIR/recipes
+          cp ./public/recipes/*.json $BUILD_DIR/recipes/
+          cp ./public/*.json $BUILD_DIR/
+          cp ./public/*.jpg $BUILD_DIR/
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: './docs'
-
-      - id: deployment
-        uses: actions/deploy-pages@v5
+          path: ${{ env.BUILD_DIR }}
+      - uses: actions/deploy-pages@v5

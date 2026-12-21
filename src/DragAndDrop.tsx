@@ -28,12 +28,8 @@ function Target({
   );
 }
 
-type DragAndDropProps = {
-  children: (txts: string[]) => ReactNode | void;
-};
-
 // <DragAndDrop>{(txts) => console.log(txts)}</DragAndDrop>
-export default function DragAndDrop({ children }: DragAndDropProps) {
+export default function DragAndDrop() {
   const [context, setContext] = useState<string[]>([]);
 
   async function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -46,8 +42,23 @@ export default function DragAndDrop({ children }: DragAndDropProps) {
     Promise.all(list.map(loadFileContent)).then(setContext);
   }
 
+  //   const handleTxts = (txts: string[]) => {
+  //     const first = txts[0];
+  //     if (first === undefined) {
+  //       return;
+  //     }
+
+  //     const bytes = Uint8Array.from(first, (c) => c.charCodeAt(0));
+  //     const recipes = parseFile(new DataView(bytes.buffer));
+
+  //     setRecipes(recipes.filter((recipe) => recipe.totalSeconds < 15 * 60));
+  //   };
+
+  //   // return <DragAndDrop>{handleTxts}</DragAndDrop>;
+  //   return null; // TODO: show loading spinner
+
   if (context.length) {
-    return children(context) ?? null;
+    // return children(context) ?? null;
   }
 
   return (
