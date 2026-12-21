@@ -60,14 +60,9 @@ export default function Temps() {
   }
 
   return (
-    <div className="mx-auto w-full sm:max-w-4xl flex flex-col gap-4 p-1 sm:p-2">
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 hidden sm:block">
-        <RecipeChart recipes={recipes} toggleName={toggleName} names={names} />
-      </div>
-
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80">
-        <RecipeTable recipes={recipes} toggleName={toggleName} names={names} />
-      </div>
+    <div className="mx-auto w-full sm:max-w-max flex flex-col gap-4">
+      <RecipeChart recipes={recipes} toggleName={toggleName} names={names} />
+      <RecipeTable recipes={recipes} toggleName={toggleName} names={names} />
     </div>
   );
 }

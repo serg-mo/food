@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import RecipeStep from './RecipeStep';
 import { useParams } from 'react-router-dom';
+import { type MyRecipe, type MyRecipeStep } from "./types"
+
+// TODO: only allow certain, short verbs for action text
 
 // NOTE: must be unique + relative + sorted
 export const RECIPE_URLS = [
@@ -17,7 +19,8 @@ export function formatName(url: string) {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-function RecipeStep({ step }: { step: any }) {
+// TODO: onclick convert imerial to metric measurements
+function RecipeStep({ step }: { step: MyRecipeStep }) {
   if (typeof step === 'string')
     return <div className="border-b border-zinc-800 px-2 py-1.5">{step}</div>;
 
@@ -26,14 +29,13 @@ function RecipeStep({ step }: { step: any }) {
 
   const [action, contents] = Object.entries(step)[0];
 
-  // NOTE: be careful with the action text length
-  // TODO: only allow certain, short verbs for action text
+  // NOTE: action column needs a fixed, but relative, width
   return (
     <div className="grid w-full min-w-0 grid-cols-[minmax(max-content,1fr)_3rem]">
       <div className="w-auto border-r border-zinc-800">
         <RecipeStep step={contents} />
       </div>
-      <div className="flex items-center justify-center border-b border-zinc-800 px-2 py-1.5 text-center uppercase truncate">
+      <div className="flex items-center justify-center border-b border-zinc-800 px-2 py-1.5 uppercase truncate">
         {action}
       </div>
     </div>
@@ -41,40 +43,47 @@ function RecipeStep({ step }: { step: any }) {
 }
 
 export default function Recipe() {
-  const { name } = useParams();
-  const url = RECIPE_URLS.find((url) => formatName(url) === name) || RECIPE_URLS[0];
+  const [recipe, setRecipe] = useState<MyRecipe | null>(null);
 
-  const [recipe, setRecipe] = useState<any | null>(null);
+  const { name } = useParams();
+  const url = RECIPE_URLS.find((url) => formatName(url) === name);
 
   useEffect(() => {
     fetch(url)
       .then((res) => res.json())
-      .then(setRecipe)
+      .then(setRecipe);
   }, [url]);
 
   if (!url || !recipe) return null;
 
   const { header = [], steps, footer = [] } = recipe;
 
-  const noteStyle =
-    'w-full bg-zinc-900 border-zinc-800 px-3 py-2 text-center font-semibold';
+  const headerStyle =
+    'w-full border-zinc-800 px-3 py-2 text-center font-semibold';
 
   return (
     <>
-      <div className="mx-auto border-zinc-800 px-3 py-2 text-center font-semibold">
-        {formatName(url)}
-      </div>
+      <div className={`mx-auto ${headerStyle}`}>{formatName(url)}</div>
 
-      <div className="mx-auto w-full sm:w-fit rounded-xl border border-zinc-800 text-zinc-100 text-sm text-nowrap">
-
+      <div className="mx-auto w-full sm:w-fit rounded-xl border border-zinc-800 text-nowrap">
         {header.map((item: string, i: number) => (
-          <div key={i} className={`${noteStyle} border-b ${i == 0 ? ' rounded-t-xl' : ''}`}>{item}</div>
+          <div
+            key={i}
+            className={`${headerStyle} bg-zinc-700 border-b ${i == 0 ? ' rounded-t-xl' : ''}`}
+          >
+            {item}
+          </div>
         ))}
 
         <RecipeStep step={steps} />
 
         {footer?.map((item: string, i: number) => (
-          <div key={i} className={`${noteStyle} ${i < footer.length - 1 ? ' border-b' : 'rounded-b-xl'}`}>{item}</div>
+          <div
+            key={i}
+            className={`${headerStyle} bg-zinc-700 ${i < footer.length - 1 ? ' border-b' : 'rounded-b-xl'}`}
+          >
+            {item}
+          </div>
         ))}
       </div>
     </>

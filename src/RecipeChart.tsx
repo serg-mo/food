@@ -4,7 +4,7 @@ import type { TooltipItem } from 'chart.js';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { formatTime, formatTimeFromSeconds } from './utils';
-import type { Recipe } from './types';
+import type { BrevilleRecipe } from './types';
 
 Chart.register(ChartDataLabels, annotationPlugin);
 
@@ -20,7 +20,7 @@ const REFERENCES = [
 ];
 
 type RecipeChartProps = {
-  recipes: Recipe[];
+  recipes: BrevilleRecipe[];
   names: string[];
   toggleName: (name: string) => void;
 };
@@ -95,9 +95,9 @@ export default function RecipeChart({
               yAxisKey: 'temp',
             },
             pointRadius: ({ raw }) =>
-              isOn((raw as Recipe).name) ? POINT_RADIUS * 2 : POINT_RADIUS,
+              isOn((raw as BrevilleRecipe).name) ? POINT_RADIUS * 2 : POINT_RADIUS,
             pointHoverRadius: POINT_RADIUS * 2,
-            backgroundColor: ({ raw }) => colorForRecipe((raw as Recipe).name),
+            backgroundColor: ({ raw }) => colorForRecipe((raw as BrevilleRecipe).name),
           },
         ],
       },
@@ -127,7 +127,7 @@ export default function RecipeChart({
 
             callbacks: {
               title: (items: TooltipItem<'scatter'>[]) => {
-                const recipe = items[0]?.raw as Recipe;
+                const recipe = items[0]?.raw as BrevilleRecipe;
                 return `${recipe.name} ${recipe.temp}F ${formatTime(recipe)}`;
               },
               label: ({ raw }: TooltipItem<'scatter'>) => '',
@@ -188,10 +188,10 @@ export default function RecipeChart({
     if (!dataset) return;
 
     dataset.pointRadius = ({ raw }) =>
-      isOn((raw as Recipe).name) ? POINT_RADIUS * 2 : POINT_RADIUS;
+      isOn((raw as BrevilleRecipe).name) ? POINT_RADIUS * 2 : POINT_RADIUS;
 
     chart.update('none');
   }, [names]);
 
-  return <canvas ref={canvasRef} className="w-full p-2 flex justify-center" />;
+  return <canvas ref={canvasRef} className="w-full p-2 flex justify-center hidden sm:block" />;
 }

@@ -4,22 +4,18 @@ import { NavLink } from 'react-router-dom';
 
 export default function Recipes() {
   return (
-    <div className="w-full sm:w-1/2 mx-auto flex flex-row justify-center gap-3 text-sm">
-      <nav className="w-content">
-        {RECIPE_URLS.map((url) => {
-          const recipeName = formatName(url);
-          // NOTE: must be relative, because production is on domain/folder/, see webpack.config.js::publicPath
-          const to = `${__webpack_public_path__}recipe/${encodeURIComponent(recipeName)}`;
-          const className = ({ isActive }: { isActive: boolean }) =>
-            `block w-full rounded-lg px-3 py-2 font-medium font-semibold text-nowrap ${isActive ? 'text-gray-200' : 'text-gray-500'}`;
+    <nav className="w-fit mx-auto py-2 flex flex-col justify-center text-m">
+      {RECIPE_URLS.map((url) => {
+        const recipeName = formatName(url);
+        const className = ({ isActive }: { isActive: boolean }) =>
+          `mb-2 font-medium font-semibold text-nowrap ${isActive ? 'text-gray-200' : 'text-gray-500'} hover:text-gray-200`;
 
-          return (
-            <NavLink key={url} to={to} className={className}>
-              {recipeName}
-            </NavLink>
-          );
-        })}
-      </nav>
-    </div>
+        return (
+          <NavLink key={url} to={`/recipe/${recipeName}`} className={className}>
+            {recipeName}
+          </NavLink>
+        );
+      })}
+    </nav>
   );
 }
