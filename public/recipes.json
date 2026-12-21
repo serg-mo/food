@@ -297,61 +297,6 @@
     "totalSeconds": 300
   },
   {
-    "name": "Deep Fry Breasts",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 376,
-    "hours": 0,
-    "minutes": 4,
-    "seconds": 0,
-    "totalSeconds": 240
-  },
-  {
-    "name": "Deep Fry Tenders",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 364,
-    "hours": 0,
-    "minutes": 7,
-    "seconds": 0,
-    "totalSeconds": 420
-  },
-  {
-    "name": "Deep Fry Thighs",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 376,
-    "hours": 0,
-    "minutes": 4,
-    "seconds": 15,
-    "totalSeconds": 255
-  },
-  {
-    "name": "Deep Fry Wing Drums",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 363,
-    "hours": 0,
-    "minutes": 9,
-    "seconds": 0,
-    "totalSeconds": 540
-  },
-  {
-    "name": "Deep Fry Wing Flats",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 363,
-    "hours": 0,
-    "minutes": 6,
-    "seconds": 45,
-    "totalSeconds": 405
-  },
-  {
     "name": "Eggs L",
     "timerStart": "Prompt",
     "intensity": "Medium",
@@ -396,6 +341,50 @@
     "totalSeconds": 480
   },
   {
+    "name": "Fry Drums",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 363,
+    "hours": 0,
+    "minutes": 9,
+    "seconds": 0,
+    "totalSeconds": 540
+  },
+  {
+    "name": "Fry Flats",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 363,
+    "hours": 0,
+    "minutes": 6,
+    "seconds": 45,
+    "totalSeconds": 405
+  },
+  {
+    "name": "Fry Tenders",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 364,
+    "hours": 0,
+    "minutes": 7,
+    "seconds": 0,
+    "totalSeconds": 420
+  },
+  {
+    "name": "Fry Thighs",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 376,
+    "hours": 0,
+    "minutes": 4,
+    "seconds": 15,
+    "totalSeconds": 255
+  },
+  {
     "name": "Garlic Crushed",
     "timerStart": "Prompt",
     "intensity": "Medium",
@@ -418,7 +407,7 @@
     "totalSeconds": 360
   },
   {
-    "name": "Garlic Slices",
+    "name": "Garlic Sliced",
     "timerStart": "Prompt",
     "intensity": "Medium",
     "timerEnd": "Stop",

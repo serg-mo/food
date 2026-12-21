@@ -3,11 +3,28 @@ import BrevilleRecipeChart from './BrevilleRecipeChart';
 import BrevilleRecipeTable from './BrevilleRecipeTable';
 import type { BrevilleRecipe } from './types';
 
-// TODO: filter and sort belong here
+const firstWord = (name: string) =>
+  name.trim().split(/\s+/)[0]?.toLowerCase() ?? '';
+
+function getTabs(recipes: BrevilleRecipe[], minCount = 2) {
+  const counts = recipes.reduce<Record<string, number>>((acc, recipe) => {
+    const word = firstWord(recipe.name);
+    acc[word] = (acc[word] || 0) + 1;
+    return acc;
+  }, {});
+
+  const filtered = Object.entries(counts)
+    .filter(([_, count]) => count > minCount)
+    .map(([word, _]) => word);
+
+  return ['All', ...filtered, 'Other'];
+}
+
+
 export default function BrevilleRecipes() {
   const [recipes, setRecipes] = useState<BrevilleRecipe[]>([]);
   const [names, setNames] = useState<string[]>([]);
-  const [filter, setFilter] = useState('');
+  const [tab, setTab] = useState('all');
 
   const toggleName = (name: string) => {
     setNames((prev) =>
@@ -32,21 +49,32 @@ export default function BrevilleRecipes() {
 
   if (!recipes.length) return; // NOTE: chart freaks out otherwise
 
+  const tabs = getTabs(recipes);
+
+  const filtered =
+    !tab || tab === 'all'
+      ? recipes
+      : tab === 'other'
+        ? recipes.filter((r) => !tabs.includes(firstWord(r.name)))
+        : recipes.filter((r) => firstWord(r.name) === tab);
+
+
   return (
     <div className="flex flex-col gap-4">
       <div className="w-3/4 mx-auto p-2 hidden sm:block">
         <BrevilleRecipeChart
-          recipes={recipes}
+          recipes={filtered}
           toggleName={toggleName}
           names={names}
         />
       </div>
       <BrevilleRecipeTable
-        recipes={recipes}
+        recipes={filtered}
         toggleName={toggleName}
         names={names}
-        filter={filter}
-        setFilter={setFilter}
+        tabs={tabs}
+        tab={tab}
+        setTab={setTab}
       />
     </div>
   );

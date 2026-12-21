@@ -7,14 +7,12 @@ type RecipeTableProps = {
   recipes: BrevilleRecipe[];
   names: string[];
   toggleName: (name: string) => void;
-  filter: string;
-  setFilter: (filter: string) => void;
+  tabs: string[];
+  tab: string;
+  setTab: (tab: string) => void;
 };
 
 type SortKey = keyof BrevilleRecipe;
-
-const firstWord = (name: string) =>
-  name.trim().split(/\s+/)[0]?.toLowerCase() ?? '';
 
 const columns: [SortKey, string][] = [
   ['name', 'Name'],
@@ -26,26 +24,14 @@ const columns: [SortKey, string][] = [
   ['intensity', 'Intensity'],
 ];
 
-function getTabs(recipes: BrevilleRecipe[], minCount = 2) {
-  const counts = recipes.reduce<Record<string, number>>((acc, recipe) => {
-    const word = firstWord(recipe.name);
-    acc[word] = (acc[word] || 0) + 1;
-    return acc;
-  }, {});
-
-  const filtered = Object.entries(counts)
-    .filter(([_, count]) => count > minCount)
-    .map(([word, _]) => word);
-
-  return ['All', ...filtered, 'Rest'];
-}
 
 export default function BrevilleRecipeTable({
   recipes,
   names,
   toggleName,
-  filter,
-  setFilter,
+  tabs,
+  tab,
+  setTab,
 }: RecipeTableProps) {
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({
     key: 'name',
@@ -55,36 +41,21 @@ export default function BrevilleRecipeTable({
   const toggleSort = (key: SortKey) =>
     setSort((s) => ({ key, desc: s.key === key ? !s.desc : false }));
 
-  const tabs = getTabs(recipes);
-
-  const filtered =
-    !filter || filter === 'all'
-      ? recipes
-      : filter === 'rest'
-        ? recipes.filter((r) => !tabs.includes(firstWord(r.name)))
-        : recipes.filter((r) => firstWord(r.name) === filter);
-
-  const sorted = filtered.sort((a, b) => {
-    const result = String(a[sort.key]).localeCompare(
-      String(b[sort.key]),
-      undefined,
-      {
-        numeric: true,
-      },
-    );
-    return sort.desc ? -result : result;
+  const sorted = recipes.sort((a, b) => {
+    const result = String(a[sort.key]).localeCompare(String(b[sort.key]));
+    return sort.desc ? result : -result;
   });
 
   return (
     <div className="mx-auto w-full sm:max-w-max text-xs sm:text-sm text-nowrap">
       <div className="flex flex-row flex-wrap justify-center gap-1 mb-2 divide-x divide-zinc-800 ">
-        {tabs.map((tab) => (
+        {tabs.map((t) => (
           <div
-            key={tab}
-            onClick={() => setFilter(tab.toLocaleLowerCase())}
-            className={`px-2 py-1 hover:underline ${tab == filter ? 'underline' : ''} cursor-pointer capitalize`}
+            key={t}
+            onClick={() => setTab(t.toLocaleLowerCase())}
+            className={`px-2 py-1 hover:underline ${t == tab ? 'underline' : ''} cursor-pointer capitalize`}
           >
-            {tab}
+            {t}
           </div>
         ))}
       </div>
