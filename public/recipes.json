@@ -22,39 +22,6 @@
     "totalSeconds": 195
   },
   {
-    "name": "Bacon 2mm",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 282,
-    "hours": 0,
-    "minutes": 2,
-    "seconds": 45,
-    "totalSeconds": 165
-  },
-  {
-    "name": "Bacon 3mm",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 296,
-    "hours": 0,
-    "minutes": 5,
-    "seconds": 30,
-    "totalSeconds": 330
-  },
-  {
-    "name": "Bacon 4mm",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 303,
-    "hours": 0,
-    "minutes": 5,
-    "seconds": 0,
-    "totalSeconds": 300
-  },
-  {
     "name": "Beef Finish",
     "timerStart": "At Temp",
     "intensity": "Fast",
@@ -209,17 +176,6 @@
     "totalSeconds": 90
   },
   {
-    "name": "Chicken Giblets",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 308,
-    "hours": 0,
-    "minutes": 4,
-    "seconds": 35,
-    "totalSeconds": 275
-  },
-  {
     "name": "Chicken Sear",
     "timerStart": "Prompt",
     "intensity": "Fast",
@@ -328,6 +284,17 @@
     "minutes": 9,
     "seconds": 0,
     "totalSeconds": 540
+  },
+  {
+    "name": "Frozen Seafood",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 331,
+    "hours": 0,
+    "minutes": 2,
+    "seconds": 0,
+    "totalSeconds": 120
   },
   {
     "name": "Frozen Veg",
@@ -517,17 +484,6 @@
     "totalSeconds": 660
   },
   {
-    "name": "Pancetta Diced",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 288,
-    "hours": 0,
-    "minutes": 3,
-    "seconds": 0,
-    "totalSeconds": 180
-  },
-  {
     "name": "Pelmeni",
     "timerStart": "At Temp",
     "intensity": "Fast",
@@ -561,6 +517,72 @@
     "totalSeconds": 390
   },
   {
+    "name": "Pork Diced",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 288,
+    "hours": 0,
+    "minutes": 3,
+    "seconds": 0,
+    "totalSeconds": 180
+  },
+  {
+    "name": "Pork Slices 2mm",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 282,
+    "hours": 0,
+    "minutes": 2,
+    "seconds": 45,
+    "totalSeconds": 165
+  },
+  {
+    "name": "Pork Slices 3mm",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 296,
+    "hours": 0,
+    "minutes": 5,
+    "seconds": 30,
+    "totalSeconds": 330
+  },
+  {
+    "name": "Pork Slices 4mm",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 303,
+    "hours": 0,
+    "minutes": 5,
+    "seconds": 0,
+    "totalSeconds": 300
+  },
+  {
+    "name": "Potato Boil",
+    "timerStart": "At Temp",
+    "intensity": "Fast",
+    "timerEnd": "Stop",
+    "temp": 212,
+    "hours": 0,
+    "minutes": 10,
+    "seconds": 0,
+    "totalSeconds": 600
+  },
+  {
+    "name": "Potato Boiled Sear",
+    "timerStart": "Prompt",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 357,
+    "hours": 0,
+    "minutes": 4,
+    "seconds": 0,
+    "totalSeconds": 240
+  },
+  {
     "name": "Potato Halves",
     "timerStart": "Prompt",
     "intensity": "Fast",
@@ -581,28 +603,6 @@
     "minutes": 15,
     "seconds": 0,
     "totalSeconds": 900
-  },
-  {
-    "name": "Potatoes Boil",
-    "timerStart": "At Temp",
-    "intensity": "Fast",
-    "timerEnd": "Stop",
-    "temp": 212,
-    "hours": 0,
-    "minutes": 10,
-    "seconds": 0,
-    "totalSeconds": 600
-  },
-  {
-    "name": "Potatoes Boiled Sear",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 357,
-    "hours": 0,
-    "minutes": 4,
-    "seconds": 0,
-    "totalSeconds": 240
   },
   {
     "name": "Potstickers",
@@ -658,17 +658,6 @@
     "minutes": 5,
     "seconds": 35,
     "totalSeconds": 335
-  },
-  {
-    "name": "Seafood Medley",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 331,
-    "hours": 0,
-    "minutes": 2,
-    "seconds": 0,
-    "totalSeconds": 120
   },
   {
     "name": "Shrimp U10",
@@ -770,7 +759,7 @@
     "totalSeconds": 240
   },
   {
-    "name": "Tomatoes Cherry",
+    "name": "Tomatoes",
     "timerStart": "Prompt",
     "intensity": "Fast",
     "timerEnd": "Repeat",

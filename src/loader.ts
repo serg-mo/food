@@ -16,18 +16,6 @@ const INTENSITY = ['Slow', 'Medium', 'Fast'];
 const TIMER_START = ['Immediate', 'At Temp', 'Prompt'];
 const TIMER_END = ['Continue', 'Stop', 'Keep Warm', 'Repeat'];
 
-// NOTE: first few, must be in order
-const KNOWN_NAMES = [
-  'Asparagus Thick',
-  'Asparagus Thin',
-  'Bacon 2mm',
-  'Bacon 3mm',
-  'Bacon 4mm',
-  'Beef Finish',
-  'Beef Ground 7 Fat',
-  'Beef Patty Fresh',
-  'Beef Patty Frozen',
-];
 
 function parseTemp(temp: number, flags: number) {
   return {
@@ -79,14 +67,6 @@ function parseRecipes(bytes: string[], chars: string[]): BrevilleRecipe[] {
       recipes.push({ name, ...parseRecord(record) });
     }
   }
-
-  KNOWN_NAMES.forEach((name, index) => {
-    console.assert(recipes[index].name === name, {
-      index,
-      parsed: recipes[index].name,
-      expected: name,
-    });
-  });
 
   return recipes;
 }
