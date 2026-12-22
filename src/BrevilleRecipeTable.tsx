@@ -24,7 +24,6 @@ const columns: [SortKey, string][] = [
   ['intensity', 'Intensity'],
 ];
 
-
 export default function BrevilleRecipeTable({
   recipes,
   names,
@@ -41,6 +40,8 @@ export default function BrevilleRecipeTable({
   const toggleSort = (key: SortKey) =>
     setSort((s) => ({ key, desc: s.key === key ? !s.desc : false }));
 
+  // TODO: sort by name makes the most sense, temp and time only makes sense within a tab
+  // TODO: start, end, and intensity all have 3/4 values, add an icon, and toggle through them on click, maybe with a tooltip
   const sorted = recipes.sort((a, b) => {
     const result = String(a[sort.key]).localeCompare(String(b[sort.key]));
     return sort.desc ? result : -result;
@@ -90,7 +91,7 @@ export default function BrevilleRecipeTable({
             <tr
               key={`${recipe.name}-${index}`}
               onClick={() => toggleName(recipe.name)}
-              className={`group transition-colors hover:bg-zinc-800/40 ${names.includes(recipe.name) ? 'bg-zinc-500/40' : ''} cursor-pointer`}
+              className={`group transition-colors ${names.includes(recipe.name) ? 'bg-zinc-500/40' : 'hover:bg-zinc-800/40'} cursor-pointer`}
             >
               <td className="p-2 w-auto">{recipe.name}</td>
               <td className="p-2">{recipe.temp}F</td>

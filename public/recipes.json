@@ -55,17 +55,6 @@
     "totalSeconds": 240
   },
   {
-    "name": "Beef Patty Frozen",
-    "timerStart": "At Temp",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 369,
-    "hours": 0,
-    "minutes": 2,
-    "seconds": 30,
-    "totalSeconds": 150
-  },
-  {
     "name": "Beef Ribeye 32mm",
     "timerStart": "Prompt",
     "intensity": "Fast",
@@ -75,17 +64,6 @@
     "minutes": 7,
     "seconds": 0,
     "totalSeconds": 420
-  },
-  {
-    "name": "Beef Sear",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 319,
-    "hours": 0,
-    "minutes": 2,
-    "seconds": 30,
-    "totalSeconds": 150
   },
   {
     "name": "Beef Short Ribs",
@@ -119,6 +97,50 @@
     "minutes": 4,
     "seconds": 0,
     "totalSeconds": 240
+  },
+  {
+    "name": "Boil Chili",
+    "timerStart": "At Temp",
+    "intensity": "Medium",
+    "timerEnd": "Repeat",
+    "temp": 212,
+    "hours": 1,
+    "minutes": 0,
+    "seconds": 0,
+    "totalSeconds": 3600
+  },
+  {
+    "name": "Boil Eggs Runny",
+    "timerStart": "Prompt",
+    "intensity": "Medium",
+    "timerEnd": "Stop",
+    "temp": 194,
+    "hours": 0,
+    "minutes": 8,
+    "seconds": 0,
+    "totalSeconds": 480
+  },
+  {
+    "name": "Boil Pelmeni",
+    "timerStart": "At Temp",
+    "intensity": "Fast",
+    "timerEnd": "Stop",
+    "temp": 212,
+    "hours": 0,
+    "minutes": 8,
+    "seconds": 0,
+    "totalSeconds": 480
+  },
+  {
+    "name": "Boil Potatoes",
+    "timerStart": "At Temp",
+    "intensity": "Fast",
+    "timerEnd": "Stop",
+    "temp": 212,
+    "hours": 0,
+    "minutes": 10,
+    "seconds": 0,
+    "totalSeconds": 600
   },
   {
     "name": "Brussel Sprouts",
@@ -176,17 +198,6 @@
     "totalSeconds": 90
   },
   {
-    "name": "Chicken Sear",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 319,
-    "hours": 0,
-    "minutes": 3,
-    "seconds": 45,
-    "totalSeconds": 225
-  },
-  {
     "name": "Chicken Stock",
     "timerStart": "At Temp",
     "intensity": "Fast",
@@ -231,17 +242,6 @@
     "totalSeconds": 575
   },
   {
-    "name": "Chili No Lid",
-    "timerStart": "At Temp",
-    "intensity": "Medium",
-    "timerEnd": "Repeat",
-    "temp": 213,
-    "hours": 1,
-    "minutes": 0,
-    "seconds": 0,
-    "totalSeconds": 3600
-  },
-  {
     "name": "Crabcakes",
     "timerStart": "Prompt",
     "intensity": "Fast",
@@ -273,6 +273,17 @@
     "minutes": 9,
     "seconds": 45,
     "totalSeconds": 585
+  },
+  {
+    "name": "Frozen Beef Patty",
+    "timerStart": "At Temp",
+    "intensity": "Fast",
+    "timerEnd": "Repeat",
+    "temp": 369,
+    "hours": 0,
+    "minutes": 2,
+    "seconds": 30,
+    "totalSeconds": 150
   },
   {
     "name": "Frozen Salmon",
@@ -352,17 +363,6 @@
     "totalSeconds": 255
   },
   {
-    "name": "Garlic Crushed",
-    "timerStart": "Prompt",
-    "intensity": "Medium",
-    "timerEnd": "Stop",
-    "temp": 250,
-    "hours": 0,
-    "minutes": 2,
-    "seconds": 30,
-    "totalSeconds": 150
-  },
-  {
     "name": "Garlic Minced",
     "timerStart": "Prompt",
     "intensity": "Medium",
@@ -374,7 +374,7 @@
     "totalSeconds": 360
   },
   {
-    "name": "Garlic Sliced",
+    "name": "Garlic Slices 3mm",
     "timerStart": "Prompt",
     "intensity": "Medium",
     "timerEnd": "Stop",
@@ -394,28 +394,6 @@
     "minutes": 1,
     "seconds": 30,
     "totalSeconds": 90
-  },
-  {
-    "name": "Mushroom Lions Mane",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 310,
-    "hours": 0,
-    "minutes": 3,
-    "seconds": 5,
-    "totalSeconds": 185
-  },
-  {
-    "name": "Mushroom Oyster",
-    "timerStart": "Prompt",
-    "intensity": "Fast",
-    "timerEnd": "Repeat",
-    "temp": 309,
-    "hours": 0,
-    "minutes": 3,
-    "seconds": 40,
-    "totalSeconds": 220
   },
   {
     "name": "Mushroom Quarters",
@@ -484,17 +462,6 @@
     "totalSeconds": 660
   },
   {
-    "name": "Pelmeni",
-    "timerStart": "At Temp",
-    "intensity": "Fast",
-    "timerEnd": "Stop",
-    "temp": 212,
-    "hours": 0,
-    "minutes": 8,
-    "seconds": 0,
-    "totalSeconds": 480
-  },
-  {
     "name": "Pepper Diced",
     "timerStart": "Prompt",
     "intensity": "Fast",
@@ -559,17 +526,6 @@
     "minutes": 5,
     "seconds": 0,
     "totalSeconds": 300
-  },
-  {
-    "name": "Potato Boil",
-    "timerStart": "At Temp",
-    "intensity": "Fast",
-    "timerEnd": "Stop",
-    "temp": 212,
-    "hours": 0,
-    "minutes": 10,
-    "seconds": 0,
-    "totalSeconds": 600
   },
   {
     "name": "Potato Boiled Sear",

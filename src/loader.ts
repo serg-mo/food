@@ -16,7 +16,6 @@ const INTENSITY = ['Slow', 'Medium', 'Fast'];
 const TIMER_START = ['Immediate', 'At Temp', 'Prompt'];
 const TIMER_END = ['Continue', 'Stop', 'Keep Warm', 'Repeat'];
 
-
 function parseTemp(temp: number, flags: number) {
   return {
     // 0b11 extracts the last 2 bits, which is an index in a 2^2=4 element lookup

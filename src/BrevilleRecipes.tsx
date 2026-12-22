@@ -17,9 +17,8 @@ function getTabs(recipes: BrevilleRecipe[], minCount = 2) {
     .filter(([_, count]) => count > minCount)
     .map(([word, _]) => word);
 
-  return ['All', ...filtered, 'Other'];
+  return ['all', ...filtered, 'other']; // must be lowercase
 }
-
 
 export default function BrevilleRecipes() {
   const [recipes, setRecipes] = useState<BrevilleRecipe[]>([]);
@@ -32,18 +31,20 @@ export default function BrevilleRecipes() {
     );
   };
 
+  // NOTE: chicken stock is 2+ hrs and it ruins the chart
+  const recipeFilter = ({ totalSeconds }: BrevilleRecipe) =>
+    totalSeconds < 20 * 60;
+
   useEffect(() => {
     // NOTE: must work for / and /folder/, see webpack.config.js::publicPath
     const url = `${__webpack_public_path__}recipes.json`;
-    const filter = ({ hours, minutes }: BrevilleRecipe) =>
-      hours < 1 && minutes < 30; // chicken stock is like 2+ hrs
 
     fetch(url)
       .then((response) => {
         if (!response.ok) throw new Error(`loadFile: ${response.status}`);
         return response.json();
       })
-      .then((recipes) => setRecipes(recipes.filter(filter)))
+      .then((recipes) => setRecipes(recipes.filter(recipeFilter)))
       .catch(console.error);
   }, []);
 
@@ -58,12 +59,11 @@ export default function BrevilleRecipes() {
         ? recipes.filter((r) => !tabs.includes(firstWord(r.name)))
         : recipes.filter((r) => firstWord(r.name) === tab);
 
-
   return (
     <div className="flex flex-col gap-4">
-      <div className="w-3/4 mx-auto p-2 hidden sm:block">
+      <div className="w-full max-w-5xl mx-auto p-2 hidden sm:block">
         <BrevilleRecipeChart
-          recipes={filtered}
+          recipes={recipes}
           toggleName={toggleName}
           names={names}
         />

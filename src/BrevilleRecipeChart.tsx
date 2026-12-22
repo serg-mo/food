@@ -9,14 +9,15 @@ import { Scatter } from 'react-chartjs-2';
 Chart.register(ChartDataLabels, annotationPlugin);
 
 const POINT_RADIUS = 3;
-const DEFAULT_COLOR = '#fb923c';
+const PRIMARY_COLOR = '#fb923c';
+const SECONDARY_COLOR = '#3B82F6';
 
 const REFERENCES = [
   // { name: 'Avocado Oil', temp: 500 }, // Refined, 500..520F
   { name: 'Duck Fat', temp: 380 }, // 375..390F
   { name: 'Olive Oil', temp: 350 }, // Extra Virgin, 350..410F
   { name: 'Butter', temp: 325 }, // 300..350F
-  { name: 'Water', temp: 212 },
+  // { name: 'Water', temp: 212 },
 ];
 
 type RecipeChartProps = {
@@ -42,8 +43,38 @@ export default function BrevilleRecipeChart({
       pointRadius: ({ raw }: { raw: unknown }) =>
         isOn((raw as BrevilleRecipe).name) ? POINT_RADIUS * 2 : POINT_RADIUS,
       pointHoverRadius: POINT_RADIUS * 2,
+      pointBackgroundColor: ({ raw }: { raw: unknown }) =>
+        isOn((raw as BrevilleRecipe).name) ? PRIMARY_COLOR : SECONDARY_COLOR,
+      pointBorderColor: ({ raw }: { raw: unknown }) =>
+        isOn((raw as BrevilleRecipe).name) ? PRIMARY_COLOR : SECONDARY_COLOR,
+      pointBorderWidth: 1,
+      showLine: false,
     },
   ];
+
+  const annotations = Object.fromEntries(
+    REFERENCES.map(({ name, temp }) => [
+      name,
+      {
+        type: 'line' as const,
+        yMin: temp,
+        yMax: temp,
+        borderColor: PRIMARY_COLOR,
+        borderWidth: 1,
+        borderDash: [3, 5],
+        label: {
+          display: true,
+          content: `${name} (${temp}°F)`,
+          position: 'end' as const,
+          color: PRIMARY_COLOR,
+          font: {
+            size: 10,
+          },
+          padding: 3,
+        },
+      },
+    ]),
+  );
 
   const options: ChartOptions<'scatter'> = {
     responsive: true,
@@ -75,29 +106,7 @@ export default function BrevilleRecipeChart({
         },
       },
       annotation: {
-        annotations: Object.fromEntries(
-          REFERENCES.map(({ name, temp }) => [
-            name,
-            {
-              type: 'line' as const,
-              yMin: temp,
-              yMax: temp,
-              borderColor: DEFAULT_COLOR,
-              borderWidth: 1,
-              borderDash: [3, 5],
-              label: {
-                display: true,
-                content: `${name} (${temp}°F)`,
-                position: 'end' as const,
-                color: DEFAULT_COLOR,
-                font: {
-                  size: 10,
-                },
-                padding: 3,
-              },
-            },
-          ]),
-        ),
+        annotations,
       },
     },
     scales: {
@@ -105,7 +114,7 @@ export default function BrevilleRecipeChart({
         grid: { color: '#27272a' },
         ticks: {
           color: '#71717a',
-          stepSize: 10,
+          stepSize: 30, // seconds
           font: { size: 9 },
           callback: formatTimeFromSeconds,
         },
@@ -114,7 +123,7 @@ export default function BrevilleRecipeChart({
         grid: { color: '#27272a' },
         ticks: {
           color: '#71717a',
-          stepSize: 10,
+          stepSize: 10, // Fahrenheit
           font: { size: 9 },
           callback: (v) => `${v}F`,
         },
